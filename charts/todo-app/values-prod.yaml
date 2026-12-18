@@ -1,7 +1,7 @@
 environment: prod
 image:
   repository: asia-northeast3-docker.pkg.dev/project-59a7beee-346b-4def-852/yongha-repo/todo-gemini-agent-final
-  tag: final-20201808@sha256:85a373735f44c48ccf85fd25f9db44df7563b5af26a6975e10f537964c427d97
+  tag: 053efc00969c771c6aa42353f77195189d73d0d6@sha256:bf86f56a747c65e90c05d9be85fe17629601c6d7f169bc185935b18860b6f0cc
 service:
   type: LoadBalancer
 autoscaling:
