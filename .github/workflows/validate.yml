@@ -16,7 +16,7 @@ jobs:
       matrix:
         env: [dev, stg, prod]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
       - name: Install helm · kubeconform · kube-linter
@@ -27,12 +27,12 @@ jobs:
           curl -sSL https://github.com/stackrox/kube-linter/releases/download/v0.8.3/kube-linter-linux.tar.gz | tar xz -C "$HOME/bin"
           echo "$HOME/bin" >> "$GITHUB_PATH"
       - name: helm lint
-        run: helm lint charts/todo-app -f "envs/${{ matrix.env }}/values.yaml" --strict
+        run: helm lint charts/todo-app -f "charts/todo-app/values-${{ matrix.env }}.yaml" --strict
       - name: helm template (Argo CD 와 같은 방식으로 렌더링)
         run: |
           helm template todo-app charts/todo-app \
-            --namespace "todo-${{ matrix.env }}" \
-            -f "envs/${{ matrix.env }}/values.yaml" > rendered.yaml
+            --namespace "todo-20201808-${{ matrix.env }}" \
+            -f "charts/todo-app/values-${{ matrix.env }}.yaml" > rendered.yaml
       - name: kubeconform (스키마 검증)
         run: kubeconform -strict -summary -kubernetes-version 1.33.0 rendered.yaml
       - name: kube-linter (모범 사례 검사)
